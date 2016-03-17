@@ -449,4 +449,34 @@ This works ok, but really the directive should encapsulate the whole range contr
 </div>
 ```
 
-I have renamed the directive 'mySlider' and I have added a function to traverse the slider's child elements and locate the slider handle. I don't know much about jqLite - is there a better/easier way than this?
+Notice that I have renamed the directive 'mySlider'.
+
+I have added a function to traverse the slider's child elements and locate the slider handle. I don't know much about jqLite - is there a better/easier way than this?
+
+## Step 6 - Give the directive its own scope
+
+To make this control reusable, it needs to encapsulate its properties and behaviours. That means it needs its own scope.
+Let's have a go at that.
+
+There are lots of different ways in which directives can be isolated or can have one-way or two-way bindings to the controller's scope.
+
+I need to get this right, so I am going to modify the HTML to include two sliders in a single controller's view. That way I can check whether the sliders operate independently of each other.
+
+The controller doesn't need it's behaviours any more. Those calculations are done in the slider directive now. All I need is the variables to bind to the properties exposed by the directive - namely the min, max, and value of the sliders. My two sliders will have the same min and max so my controller looks like this:
+
+```
+angular.module(&quot;exampleApp&quot;, [])
+.controller(&quot;sliderCtrl&quot;, function($scope, $interval) {
+  $scope.settings = {
+    range: {
+      min: -250,
+      max: 100
+    },
+    value1: 50,
+    value2: -50
+  } 
+})
+``` 
+
+Now I'm going to move the slider's HTML into a template which the directive can use:
+
