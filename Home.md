@@ -187,3 +187,32 @@ Here's the whole HTML file:
   </body>
 </html>
 ```
+
+And here's the CSS for the two background elements:
+
+```
+ .slider-negative {
+   background-color:red;
+   border-top-left-radius:4px;
+   border-bottom-left-radius:4px;
+ }
+
+ .slider-positive {
+   background-color:blue;
+   border-top-right-radius:4px;
+   border-bottom-right-radius:4px;
+ }
+``` 
+
+I have just added a couple of background elements coloured red and blue respectively.
+Here's a screenshot from the browser:
+
+![Screenshot](https://github.com/MEAN-stack/Angular-range-control/blob/master/Slider3a.jpg)
+
+That looks ok, but I'm thinking that the new elements are not actually both necessary, and there's a bug in the positioning:
+
+![Screenshot](https://github.com/MEAN-stack/Angular-range-control/blob/master/Slider3b.jpg)
+
+I don't actually know what the problem is here, but I'm going to fix it by removing the slider-negative element, and giving the target element a red background. That's better:
+
+![Screenshot](https://github.com/MEAN-stack/Angular-range-control/blob/master/Slider3c.jpg)
