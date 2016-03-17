@@ -439,8 +439,9 @@ This works ok, but really the directive should encapsulate the whole range contr
           }
         }
       }
+
 ...
-```
+
 <div my-slider class="slider-target" style="margin:20px">
   <div class="slider-positive" ng-style="{'left':zeroPos()}"></div>
   <div class="slider-origin" ng-style="{'left':handlePos()}">
