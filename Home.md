@@ -140,3 +140,50 @@ The AngularJS is pretty basic:
 Here's what it looks like in a browser:
 
 ![Screenshot](https://github.com/MEAN-stack/Angular-range-control/blob/master/Slider2.jpg)
+
+## Step 3 - Background colours
+
+The next thing I want to do is to add a variable to my controller's scope which represents the zero position in the slider's range of values. To the left of the zero position, the slider will have a red background, and to the right it will be blue.
+
+Here's the whole HTML file:
+
+```
+<!DOCTYPE html>
+<html ng-app="exampleApp">
+  <head>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.4.9/angular.js"></script>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css">
+    <link rel="stylesheet" href="slider3.css">
+    <script>
+      angular.module("exampleApp", [])
+        .controller("sliderCtrl", function($scope) {
+          $scope.settings = {
+            handlepos: "60",
+            zeropos: "33"
+          }
+        })
+    </script>
+  </head>
+  <body ng-controller="sliderCtrl">
+    <div class="container" style="padding:20px;">
+      <div class="slider-target" style="margin:20px">
+        <div class="slider-origin slider-negative" ng-style="{'right':settings.zeropos+'%'}"></div>
+        <div class="slider-origin slider-positive" ng-style="{'left':settings.zeropos+'%'}"></div>
+        <div class="slider-origin" ng-style="{'left':settings.handlepos+'%'}">
+          <div class="slider-handle"><span class="glyphicon glyphicon-expand slider-icon"></span></div>
+        </div>
+      </div>
+      <form>
+        <div class="form-group">
+          <label for="handlepos">Handle Position</label>
+          <input id="handlepos" type="text" ng-model="settings.handlepos">
+        </div>
+        <div class="form-group">
+          <label for="handlepos">Zero Position</label>
+          <input id="zeropos" type="text" ng-model="settings.zeropos">
+        </div>
+      </form>
+    </div>
+  </body>
+</html>
+```
