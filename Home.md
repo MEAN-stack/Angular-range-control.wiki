@@ -20,7 +20,7 @@ This image, cropped from a mock-up, is my spec.
 
 I need to be able to specify the min and max values, and, if the range extends from a negative to a positive value, then I want the negative and positive parts of the control shown in different colours.
 
-## Starting point
+## Step 1 - Starting point
 
 I had a quick look at the HTML for some existing range slider controls. I soon came up with the following HTML fragment, comprising three nested `div` elements:
 
@@ -77,3 +77,66 @@ Here's what it looks like in the browser:
 
 ![Screenshot](https://github.com/MEAN-stack/Angular-range-control/blob/master/Slider1.jpg)
 
+## Step 2 - Angularize the page
+
+Here is the full HTML:
+
+```
+!DOCTYPE html>
+<html ng-app="exampleApp">
+  <head>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.4.9/angular.js"></script>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css">
+    <link rel="stylesheet" href="slider2.css">
+    <script>
+      angular.module("exampleApp", [])
+        .controller("sliderCtrl", function($scope) {
+          $scope.settings = {
+            value: "60"
+          }
+        })
+    </script>
+  </head>
+  <body ng-controller="sliderCtrl">
+    <div class="container" style="padding:20px">
+      <div class="slider-target">
+        <div class="slider-origin" ng-style="{'left':settings.value+'%'}">
+          <div class="slider-handle"><span class="glyphicon glyphicon-expand slider-icon"></span></div>
+        </div>
+      </div>
+    </div>
+    <input type="text" ng-model="settings.value">
+  </body>
+</html>
+```
+
+I have used a Bootstrap glyphicon to add some styling to the slider handle. Here's the CSS for the handle and the glyphicon:
+
+```
+.slider-handle {
+  position: relative;
+  width: 20px;
+  height: 18px;
+  left: -10px;
+  display: inline-block;
+  background-color: #202020;
+}
+.slider-icon {
+  position: relative;
+  font-size: 28px;
+  top: -5px;
+  left: -3px;
+  color: green;
+}
+```
+
+You can see that I have achieved the green-on-black effect by reducing the size of the slider-handle element, and giving it a dark background. Then I position the larger glyphicon over the top of the handle.
+
+The AngularJS is pretty basic:
+* I have added a controller which exposes (via its scope) a value representing the handle position.
+* I have used an angular ng-style directive to bind the left edge position of the slider-origin element to the value in the controller's scope. 
+* Finally, I have added an HTML input element with a two-way binding between the view and the controller, which allows me to change the value, and hence the position of the handle.
+
+Here's what it looks like in a browser:
+
+![Screenshot](https://github.com/MEAN-stack/Angular-range-control/blob/master/Slider2.jpg)
