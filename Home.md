@@ -16,7 +16,7 @@ I am working on an AngularJS project which needs a range slider control.
 
 This image, cropped from a mock-up, is my spec.   
 
-![Screenshot](Screenshot.jpg)
+![Screenshot](https://github.com/MEAN-stack/Angular-range-control/blob/master/Screenshot.jpg)
 
 I need to be able to specify the min and max values, and, if the range extends from a negative to a positive value, then I want the negative and positive parts of the control shown in different colours.
 
