@@ -262,3 +262,35 @@ angular.module(&quot;exampleApp&quot;, [])
 })
 ```
 
+I have changed the scope's settings object to represent the minimum and maximum values of the slider, and the current value, indcated by the slider's handle.
+
+I have also added behaviours which convert between slider values and percentages of the slider width.
+
+Here's how I use the controller behaviours in the HTML:
+
+```
+<body ng-controller="sliderCtrl">
+  <div class="container" style="padding:20px;">
+    <div class="slider-target" style="margin:20px">
+      <div class="slider-origin slider-positive" ng-style="{'left':zeroPos()}"></div>
+      <div class="slider-origin" ng-style="{'left':handlePos()}">
+        <div my-draggable class="slider-handle"><span class="glyphicon glyphicon-expand slider-icon"></span></div>
+      </div>
+    </div>
+    <form>
+      <div class="form-group">
+        <label for="handlepos">Handle Position</label>
+        <input id="handlepos" type="text" ng-model="settings.value">
+      </div>
+      <div class="form-group">
+        <label for="min">Min Value</label>
+        <input id="min" type="text" ng-model="settings.range.min">
+      </div>
+      <div class="form-group">
+        <label for="max">Max Value</label>
+        <input id="max" type="text" ng-model="settings.range.max">
+      </div>
+    </form>
+  </div>
+</body>
+```
