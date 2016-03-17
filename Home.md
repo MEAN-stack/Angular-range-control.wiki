@@ -294,3 +294,110 @@ Here's how I use the controller behaviours in the HTML:
   </div>
 </body>
 ```
+
+Here's a screenshot from the browser:
+
+![Screenshot](https://github.com/MEAN-stack/Angular-range-control/blob/master/Slider4.jpg)
+
+## Step 5 - Make the handle draggable
+
+Next, I want to make the slider handle draggable. There is an example of a draggable div on the AngularJS site [here](https://docs.angularjs.org/guide/directive)
+
+Here's the code:
+
+```
+ angular.module('dragModule', [])
+ .directive('myDraggable', ['$document', function($document) {
+   return {
+     link: function(scope, element, attr) {
+       var startX = 0, startY = 0, x = 0, y = 0;
+
+       element.css({
+        position: 'relative',
+        border: '1px solid red',
+        backgroundColor: 'lightgrey',
+        cursor: 'pointer'
+       });
+
+       element.on('mousedown', function(event) {
+         // Prevent default dragging of selected content
+         event.preventDefault();
+         startX = event.pageX - x;
+         startY = event.pageY - y;
+         $document.on('mousemove', mousemove);
+         $document.on('mouseup', mouseup);
+       });
+
+       function mousemove(event) {
+         y = event.pageY - startY;
+         x = event.pageX - startX;
+         element.css({
+           top: y + 'px',
+           left:  x + 'px'
+         });
+       }
+
+       function mouseup() {
+         $document.off('mousemove', mousemove);
+         $document.off('mouseup', mouseup);
+       }
+     }
+   };
+ }]);
+```
+
+I'm going to modify this directive so that it only allows horizontal movement, then I'm going to include the directive in my Angular controller and add the my-draggable attribute to my slider's handle. Here's the modified directive:
+
+```
+.directive('myDraggable', ['$document', function($document) {
+   return {
+     link: function(scope, element, attr) {
+       var startX = 0, x = 0;
+       var targetWidth = 0;
+       var valueRange = 0;
+       var startValue = 0;
+ 	  
+       // clip a value to lie in a given range
+       // range.min &lt;= value &lt;= range.max
+       var clip = function(range, value){
+         return Math.min(range.max, Math.max(range.min, value));
+       }
+
+       element.on('mousedown', function(event) {
+         // get the width in pixels of the slider-target
+         targetWidth = parseInt(element.parent().parent().prop('offsetWidth'));
+         
+         // get the range of the slider in terms of values
+         valueRange = scope.settings.range.max - scope.settings.range.min + 1;
+
+         // Prevent default dragging of selected content
+         event.preventDefault();
+
+         // start the drag
+         startX = event.pageX;
+         startValue = parseInt(scope.settings.value);
+         $document.on('mousemove', mousemove);
+         $document.on('mouseup', mouseup);
+       });
+
+       function mousemove(event) {
+         x = event.pageX - startX;
+         // the Angular controller needs to be told about this change to its scope
+         scope.$apply(function() {
+           scope.settings.value = clip(scope.settings.range, startValue + (x*valueRange)/targetWidth);
+         });
+         lastX = x;
+       }
+
+       function mouseup() {
+         $document.off('mousemove', mousemove);
+         $document.off('mouseup', mouseup);
+       }
+     }
+   };
+``` 
+
+I have moved the cursor: pointer CSS into my css file, and, in the mousemove handler, instead of setting the position directly in the element's css, I update the value variable in the scope. This way, the scope takes care of setting the handle position, and reflects the value in the first `<input>` element.
+
+Here's the HTML which uses the directive:
+
