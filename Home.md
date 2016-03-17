@@ -1,5 +1,5 @@
 # A Reusable Control in AngularJS
-## Rationale
+
 I want to share an AngularJS learning experience. The goal is to develop a reusable range slider control. 
 
 The end result probably won't be all that useful - range slider controls are available in HTML5, and have been done before in JavaScript, JQuery, and in AngularJS.
