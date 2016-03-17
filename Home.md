@@ -401,3 +401,52 @@ I have moved the cursor: pointer CSS into my css file, and, in the mousemove han
 
 Here's the HTML which uses the directive:
 
+```
+<div class="slider-target" style="margin:20px">
+  <div class="slider-origin slider-positive" ng-style="{'left':zeroPos()}"></div>
+  <div class="slider-origin" ng-style="{'left':handlePos()}">
+    <div my-draggable class="slider-handle"><span class="glyphicon glyphicon-expand slider-icon"></span></div>
+  </div>
+</div>
+```
+
+Here's a screenshot:
+
+![Screenshot](https://github.com/MEAN-stack/Angular-range-control/blob/master/Slider4a.jpg)
+
+This works ok, but really the directive should encapsulate the whole range control, not just the handle. Here are the changes needed to achieve this:
+
+```
+.directive('mySlider', ['$document', function($document) {
+  return {
+    link: function(scope, element, attr) {
+      var startX = 0;
+      var x = 0;
+      var targetWidth = 0;
+      var range = 0;
+      var startValue = 0;
+	  
+      // find the handle element
+      var elHandle = null;
+      var children = element.children();
+      for (var i=0; i<children.length; i++) {
+        if (children.eq(i).hasClass('slider-origin')) {
+          var grandchildren = children.eq(i).children();
+          for (var j=0; j<grandchildren.length; j++) {
+            if (grandchildren.eq(j).hasClass('slider-handle')) {
+              elHandle = grandchildren.eq(j);
+            }
+          }
+        }
+      }
+...
+```
+<div my-slider class="slider-target" style="margin:20px">
+  <div class="slider-positive" ng-style="{'left':zeroPos()}"></div>
+  <div class="slider-origin" ng-style="{'left':handlePos()}">
+    <div class="slider-handle"><span class="glyphicon glyphicon-expand slider-icon"></span></div>
+  </div>
+</div>
+```
+
+I have renamed the directive 'mySlider' and I have added a function to traverse the slider's child elements and locate the slider handle. I don't know much about jqLite - is there a better/easier way than this?
