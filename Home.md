@@ -222,8 +222,8 @@ I don't actually know what the problem is here, but I'm going to fix it by remov
 My control needs to encapsulate a range of values, from a given minimum to a given maximum. There will be some maths required in order to convert between the value represented by the slider handle, and its position given as a percentage of the width of the slider. Here's the Angular controller:
 
 ```
-angular.module(&quot;exampleApp&quot;, [])
-.controller(&quot;sliderCtrl&quot;, function($scope) {
+angular.module("exampleApp", [])
+.controller("sliderCtrl", function($scope) {
   $scope.settings = {
     range: {
       min: -50,
@@ -236,28 +236,28 @@ angular.module(&quot;exampleApp&quot;, [])
   $scope.handlePos = function() {
     var val = ((($scope.settings.value-$scope.settings.range.min) * 100)/($scope.settings.range.max - $scope.settings.range.min + 1))
 
-    // clip the value so that it lies in the range 0 &lt;= val &lt;= 100
-    if ( val &gt; 100 ) {
+    // clip the value so that it lies in the range 0 <= val <= 100
+    if ( val > 100 ) {
       val = 100
     }
-    else if ( val &lt; 0 ) {
+    else if ( val < 0 ) {
       val = 0
     }
-    return val + &quot;%&quot;
+    return val + "%"
   }
 		  
   // Calculate the zero position as a percentage of the slider's width
   $scope.zeroPos = function() {
     var val = (($scope.settings.range.min * -100)/($scope.settings.range.max - $scope.settings.range.min + 1))
 
-    // clip the value so that it lies in the range 0 &lt;= val &lt;= 100
-    if ( val &gt; 100 ) {
+    // clip the value so that it lies in the range 0 <= val <= 100
+    if ( val > 100 ) {
       val = 100
     }
-    else if ( val &lt; 0 ) {
+    else if ( val < 0 ) {
       val = 0
     }
-    return val + &quot;%&quot;
+    return val + "%"
   }
 })
 ```
@@ -358,7 +358,7 @@ I'm going to modify this directive so that it only allows horizontal movement, t
        var startValue = 0;
  	  
        // clip a value to lie in a given range
-       // range.min &lt;= value &lt;= range.max
+       // range.min <= value <= range.max
        var clip = function(range, value){
          return Math.min(range.max, Math.max(range.min, value));
        }
@@ -466,8 +466,8 @@ I need to get this right, so I am going to modify the HTML to include two slider
 The controller doesn't need it's behaviours any more. Those calculations are done in the slider directive now. All I need is the variables to bind to the properties exposed by the directive - namely the min, max, and value of the sliders. My two sliders will have the same min and max so my controller looks like this:
 
 ```
-angular.module(&quot;exampleApp&quot;, [])
-.controller(&quot;sliderCtrl&quot;, function($scope, $interval) {
+angular.module("exampleApp", [])
+.controller("sliderCtrl", function($scope, $interval) {
   $scope.settings = {
     range: {
       min: -250,
@@ -481,3 +481,53 @@ angular.module(&quot;exampleApp&quot;, [])
 
 Now I'm going to move the slider's HTML into a template which the directive can use:
 
+```
+<script type="text/ng-template" id="rangetemplate">
+  <div class="slider-positive" ng-style="{'left':zeroPos()}"></div>
+  <div class="slider-origin" ng-style="{'left':handlePos()}">
+    <div class="slider-handle"><span class="glyphicon glyphicon-expand slider-icon"></span></div>
+  </div>
+</script>
+
+...
+ 
+ .directive('mySlider', ['$document', function($document) {
+   return {
+     template: function() {
+       return angular.element(document.querySelector("#slidertemplate")).html();
+     },
+     scope: {
+       min: "=slidermin",
+       max: "=slidermax",
+       value: "=sliderval"	  
+     },
+ ...
+```
+
+There are three variables in the directive's scope, and they have two-way bindings to the controller's scope (the two-way binding is indicated by the '=' symbol). The bindings are achieved via attributes in the HTML named slidermin, slidermax, and sliderval. Like this:
+
+```
+<div my-slider slidermin="settings.range.min" slidermax="settings.range.max" sliderval="settings.value1" ...
+<div my-slider slidermin="settings.range.min" slidermax="settings.range.max" sliderval="settings.value2" ...
+```
+ 
+What happens when the user changes a value in one of the `<input>` elements?
+
+Angular will update the value of the variable in controller's scope, and the two-way binding will ensure that the corresponding value is updated in the directive's scope, but in order for the directive to adjust and re-render itself I need to set up some watchers:
+
+```
+ ...
+ //watchers
+ scope.$watch('value', function(newValue) {
+   elOrigin.css('left', handlePos())
+ });
+ scope.$watch('min', function(newValue) {
+   elZero.css('left', zeroPos());
+   elOrigin.css('left', handlePos());
+ });
+ scope.$watch('max', function(newValue) {
+   elZero.css('left', zeroPos());
+   elOrigin.css('left', handlePos());
+ });
+ ...	  
+```
