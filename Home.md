@@ -1,4 +1,4 @@
-# A Reusable Range-Slider Control in AngularJS
+# A Reusable Control in AngularJS
 ## Rationale
 I want to share an AngularJS learning experience. The goal is to develop a reusable range slider control. 
 
@@ -10,3 +10,14 @@ Still, it's a good exercise and a fun way to practice and experiment with Angula
 Since I'm fairly new to Angular, and I don't really know what I'm doing, I will start with a tiny fragment of HTML and CSS, constructing the control from the ground up, adding features and behaviour as I go.
 
 I'll show my work, bugs and all, as I go along.
+
+## Specification
+I am working on an AngularJS project which needs a range slider control.
+
+This image, cropped from a mock-up, is my spec.   
+
+<img alt="Screenshot.jpg" src="Screenshot.jpg" width="311" height="39" />
+
+I need to be able to specify the min and max values, and, if the range extends from a negative to a positive value, then I want the negative and positive parts of the control shown in different colours.
+
+![Screenshot](Screenshot.jpg)
