@@ -216,3 +216,49 @@ That looks ok, but I'm thinking that the new elements are not actually both nece
 I don't actually know what the problem is here, but I'm going to fix it by removing the slider-negative element, and giving the target element a red background. That's better:
 
 ![Screenshot](https://github.com/MEAN-stack/Angular-range-control/blob/master/Slider3c.jpg)
+
+## Step 4 - Range settings
+
+My control needs to encapsulate a range of values, from a given minimum to a given maximum. There will be some maths required in order to convert between the value represented by the slider handle, and its position given as a percentage of the width of the slider. Here's the Angular controller:
+
+```
+angular.module(&quot;exampleApp&quot;, [])
+.controller(&quot;sliderCtrl&quot;, function($scope) {
+  $scope.settings = {
+    range: {
+      min: -50,
+      max: 100
+    },
+    value: 50
+  }
+
+  // Calculate the handle position as a percentage of the slider's width
+  $scope.handlePos = function() {
+    var val = ((($scope.settings.value-$scope.settings.range.min) * 100)/($scope.settings.range.max - $scope.settings.range.min + 1))
+
+    // clip the value so that it lies in the range 0 &lt;= val &lt;= 100
+    if ( val &gt; 100 ) {
+      val = 100
+    }
+    else if ( val &lt; 0 ) {
+      val = 0
+    }
+    return val + &quot;%&quot;
+  }
+		  
+  // Calculate the zero position as a percentage of the slider's width
+  $scope.zeroPos = function() {
+    var val = (($scope.settings.range.min * -100)/($scope.settings.range.max - $scope.settings.range.min + 1))
+
+    // clip the value so that it lies in the range 0 &lt;= val &lt;= 100
+    if ( val &gt; 100 ) {
+      val = 100
+    }
+    else if ( val &lt; 0 ) {
+      val = 0
+    }
+    return val + &quot;%&quot;
+  }
+})
+```
+
