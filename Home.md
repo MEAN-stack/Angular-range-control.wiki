@@ -543,6 +543,8 @@ I want the directive, or the new module to contain the default styles for the sl
 
 For now, I will set the styles explicitly in the directive.
 
+You can see a demo [here](http://mean-stack.github.io/slidertest.html)
+
 For completeness, here is the finished code:
 
 `slider.js`
